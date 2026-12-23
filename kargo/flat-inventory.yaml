@@ -2,7 +2,7 @@ apiVersion: ee.kargo.akuity.io/v1alpha1
 kind: TargetSet
 metadata:
   name: flat-inventory
-  namespace: targetsets-demo
+  namespace: flat-inventory
 spec:
   generator:
     git:

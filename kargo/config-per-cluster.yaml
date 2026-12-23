@@ -2,7 +2,7 @@ apiVersion: ee.kargo.akuity.io/v1alpha1
 kind: TargetSet
 metadata:
   name: config-per-cluster
-  namespace: targetsets-demo
+  namespace: config-per-cluster
 spec:
   generator:
     git:

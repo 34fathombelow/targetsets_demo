@@ -13,8 +13,9 @@ These examples use Git as the source. TargetSets require Kargo Enterprise.
 
 Each example creates 100 Targets.
 
-The [`kargo`](kargo) folder holds the Project and one TargetSet per example, each
-named after its folder.
+The [`kargo`](kargo) folder holds one TargetSet per example. Each example has its own
+Kargo Project, so their Targets stay separate. The Project, the TargetSet and the
+folder all share the same name.
 
 ## Names
 
@@ -26,20 +27,68 @@ Stores are named `store-<country>-<city>-<id>`.
 
 ## Try it
 
-Create the Project, then the TargetSet you want:
+Use the Kargo UI, the `kargo` CLI or GitOps with Argo CD. You need permission to create Projects and
+TargetSets.
+
+### Kargo UI
+
+1. Create a Project named `config-per-cluster`.
+2. In the Project, open **Project settings → TargetSets → Add TargetSet**.
+3. Paste the contents of `kargo/config-per-cluster.yaml` and select **Create**.
+4. Check that the TargetSet shows **Ready** with 100 Targets.
+
+The UI can create and view a TargetSet, but not edit or delete it. Use the CLI
+or GitOps for that.
+
+### Kargo CLI
+
+Log in, create the Projects, then create the TargetSet you want:
 
 ```shell
-kubectl apply -f kargo/project.yaml
-kubectl apply -f kargo/config-per-cluster.yaml
+kargo login https://<your-kargo-url> --sso
+kargo apply -f kargo/projects.yaml
+kargo apply -f kargo/config-per-cluster.yaml
 ```
 
-Check that it is ready:
+If the TargetSet fails because its namespace is not found, wait a few seconds and
+apply it again. Check the result in the UI under **Project settings → TargetSets**.
+
+To change a TargetSet, edit the file and run `kargo apply` again. To delete it and all
+of its Targets:
 
 ```shell
-kubectl get targetsets.ee.kargo.akuity.io -n targetsets-demo
+kargo delete -f kargo/config-per-cluster.yaml
 ```
 
-Targets are not Kubernetes resources, so `kubectl get targets` does not work.
+### GitOps with Argo CD
+
+On the Akuity Platform, add your Kargo instance to Argo CD under **Clusters →
++ Integration**. Then create this Application, using the cluster name you chose:
+
+```yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: targetsets-demo
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/34fathombelow/targetsets_demo.git
+    targetRevision: main
+    path: kargo
+  destination:
+    name: <cluster-name>
+```
+
+Sync it to create all three Projects and TargetSets. If a TargetSet fails because its
+namespace is not found, sync again. To change or delete a TargetSet, change it in Git
+and sync, with **Prune** selected for deletes.
+
+See [GitOps for Kargo Resources](https://docs.akuity.io/kargo/managing-instances/managing-kargo-resources-with-argocd)
+for the full setup.
+
+### Forks
 
 If you fork this repo, change `repoURL` in the TargetSets. A private repo also
 needs [credentials](#private-repositories).
@@ -111,19 +160,13 @@ and another promote to `stable` stores later.
 
 ## Private repositories
 
-Create a Secret with this label in the Project's namespace:
+Create credentials in each Project you use:
 
-```yaml
-apiVersion: v1
-kind: Secret
-metadata:
-  name: git-credentials
-  namespace: targetsets-demo
-  labels:
-    kargo.akuity.io/cred-type: git
-stringData:
-  username: <username>
-  password: <personal access token>
+```shell
+kargo create repo-credentials git-credentials \
+  --project=config-per-cluster \
+  --git --repo-url=https://github.com/<org>/<repo>.git \
+  --username=<username> --password=<personal access token>
 ```
 
 Then reference it in the TargetSet:
