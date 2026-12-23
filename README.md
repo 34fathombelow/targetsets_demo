@@ -3,7 +3,33 @@
 A Kargo `TargetSet` reads a source and creates one `Target` for each item it
 finds. A `Target` is a place you promote to, such as a cluster.
 
-These examples use Git as the source. TargetSets require Kargo Enterprise.
+TargetSets require Kargo Enterprise.
+
+## Why use a TargetSet?
+
+Without one, you need a Stage for each cluster, or another way to track them all. A
+TargetSet keeps the list for you: add a cluster to the source and its Target appears,
+remove it and the Target is deleted. One Stage can then promote to many Targets by
+label.
+
+## Generators
+
+The generator tells a TargetSet where to find your clusters. Choose the one that
+matches where your list already lives. Each TargetSet uses one.
+
+| Generator | Use it when |
+| --- | --- |
+| `list` | You have a few Targets that rarely change |
+| `git` | You want changes reviewed in pull requests, or need your own labels |
+| `argoCDCluster` | Your clusters are registered in Argo CD |
+| `argoCDApps` | You promote to Argo CD Applications, not whole clusters |
+| `eks`, `gke`, `aks` | Your clusters are created and removed often in a cloud account |
+| `vcluster` | You use vCluster Platform |
+
+These examples use `git` because it works with any kind of cluster and keeps a history
+of every change.
+
+## What's in this repo
 
 | Folder | One Target per | Example Target |
 | --- | --- | --- |
@@ -27,8 +53,8 @@ Stores are named `store-<country>-<city>-<id>`.
 
 ## Try it
 
-Use the Kargo UI, the `kargo` CLI or GitOps with Argo CD. You need permission to create Projects and
-TargetSets.
+Use the Kargo UI, the `kargo` CLI or GitOps with Argo CD. You need permission to
+create Projects and TargetSets.
 
 ### Kargo UI
 
