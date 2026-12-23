@@ -1,0 +1,23 @@
+apiVersion: ee.kargo.akuity.io/v1alpha1
+kind: TargetSet
+metadata:
+  name: env-and-cluster
+  namespace: targetsets-demo
+spec:
+  generator:
+    git:
+      repoURL: https://github.com/34fathombelow/targetsets_demo.git
+      ref: main
+      directories:
+      - path: env-and-cluster/*/*
+      - path: env-and-cluster/_template/**
+        exclude: true
+  template:
+    metadata:
+      # The path is env-and-cluster/<env>/<cluster>, so [1] is the environment.
+      name: ${{ split(resource.path, "/")[1] }}-${{ resource.dirName }}
+      labels:
+        env: ${{ split(resource.path, "/")[1] }}
+    spec:
+      params:
+        path: ${{ resource.path }}

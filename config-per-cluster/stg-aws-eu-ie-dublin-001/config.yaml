@@ -1,0 +1,3 @@
+name: stg-aws-eu-ie-dublin-001
+env: stg
+region: eu-west-1

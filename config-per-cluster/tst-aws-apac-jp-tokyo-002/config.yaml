@@ -1,0 +1,3 @@
+name: tst-aws-apac-jp-tokyo-002
+env: tst
+region: ap-northeast-1

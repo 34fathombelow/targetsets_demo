@@ -1,0 +1,3 @@
+name: prd-aws-na-us-ohio-004
+env: prd
+region: us-east-2

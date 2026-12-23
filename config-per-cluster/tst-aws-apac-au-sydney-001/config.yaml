@@ -1,0 +1,3 @@
+name: tst-aws-apac-au-sydney-001
+env: tst
+region: ap-southeast-2

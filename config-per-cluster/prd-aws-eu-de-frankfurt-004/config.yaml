@@ -1,0 +1,3 @@
+name: prd-aws-eu-de-frankfurt-004
+env: prd
+region: eu-central-1

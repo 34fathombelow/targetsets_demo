@@ -1,0 +1,20 @@
+apiVersion: ee.kargo.akuity.io/v1alpha1
+kind: TargetSet
+metadata:
+  name: flat-inventory
+  namespace: targetsets-demo
+spec:
+  generator:
+    git:
+      repoURL: https://github.com/34fathombelow/targetsets_demo.git
+      ref: main
+      files:
+      - path: flat-inventory/*.yaml
+  template:
+    metadata:
+      name: ${{ resource.name }}
+      labels:
+        ring: ${{ resource.ring }}
+    spec:
+      params:
+        region: ${{ resource.region }}

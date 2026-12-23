@@ -1,0 +1,3 @@
+name: prd-aws-na-ca-montreal-006
+env: prd
+region: ca-central-1

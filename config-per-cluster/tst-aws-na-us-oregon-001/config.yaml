@@ -1,0 +1,3 @@
+name: tst-aws-na-us-oregon-001
+env: tst
+region: us-west-2

@@ -1,0 +1,3 @@
+name: prd-aws-latam-br-saopaulo-004
+env: prd
+region: sa-east-1

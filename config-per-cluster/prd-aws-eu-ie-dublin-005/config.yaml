@@ -1,0 +1,3 @@
+name: prd-aws-eu-ie-dublin-005
+env: prd
+region: eu-west-1

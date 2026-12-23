@@ -1,0 +1,3 @@
+name: stg-aws-latam-br-saopaulo-002
+env: stg
+region: sa-east-1
